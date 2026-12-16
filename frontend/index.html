@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Busque Saúde</title>
+<meta name="claude:search" content="Busque Saúde é um app para comparar hospitais pelo tempo de espera e fazer check-in online. Lista hospitais de Cuiabá, MT, do menor para o maior tempo de fila, gera um protocolo de atendimento e mostra a confirmação. Visual no estilo Swiss: fundo branco, texto preto, vermelho de destaque. Projeto integrador de ADS.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--fg:#000;--red:#DC2626;--green:#16A34A;--yellow:#CA8A04;--muted:#555;--line:#000;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--fg:#fff;--red:#F87171;--green:#4ADE80;--yellow:#FACC15;--muted:#aaa;--line:#fff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--fg:#fff;--red:#F87171;--green:#4ADE80;--yellow:#FACC15;--muted:#aaa;--line:#fff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;border-radius:0}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;line-height:1.6}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:800;letter-spacing:-.04em;font-size:20px;color:var(--fg);text-decoration:none}
+.logo b{color:var(--red)}
+nav a{color:var(--fg);margin-left:24px;text-decoration:none;font-weight:600}
+nav a:hover{color:var(--red)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2{font-weight:800;letter-spacing:-.05em;line-height:1.02;margin:0}
+h1{font-size:clamp(40px,8vw,96px)}
+h2{font-size:clamp(28px,4vw,48px)}
+.hero{display:grid;grid-template-columns:7fr 5fr;gap:48px;padding:80px 0;border-bottom:1px solid var(--line)}
+.hero p{font-size:20px;max-width:52ch;margin:24px 0 32px}
+.hero .side{border-left:1px solid var(--line);padding-left:32px;align-self:end}
+.big{font-size:72px;font-weight:800;letter-spacing:-.05em;color:var(--red);line-height:1}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;padding:14px 28px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(.88)}
+.btn.alt{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:wait}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.benefits div{padding:40px 32px 40px 0}
+.benefits div+div{border-left:1px solid var(--line);padding-left:32px}
+.benefits h3{margin:0 0 8px;font-size:20px;letter-spacing:-.02em}
+.benefits p{margin:0;color:var(--muted)}
+main{min-height:70vh}
+.page{padding:56px 0 80px}
+.lead{color:var(--muted);margin:12px 0 40px;max-width:60ch}
+.row{display:grid;grid-template-columns:90px 1fr auto;gap:24px;align-items:center;padding:24px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row h3{margin:0;font-size:22px;letter-spacing:-.02em}
+.row small{color:var(--muted);display:block}
+.time{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.time span{font-size:14px;font-weight:600}
+.tag{display:inline-block;margin-top:6px;font-weight:700;font-size:14px}
+.tag::before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;margin-right:6px}
+.verde{color:var(--green)}.amarelo{color:var(--yellow)}.vermelho{color:var(--red)}
+.best{background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:2px 8px;margin-left:8px;vertical-align:middle}
+form{max-width:560px}
+label{display:block;font-weight:700;margin:24px 0 6px}
+input{width:100%;font:inherit;padding:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+input[aria-invalid="true"]{border:2px solid var(--red)}
+.err{color:var(--red);font-weight:600;margin:6px 0 0;font-size:15px}
+.box{border:2px solid var(--red);padding:16px;margin:0 0 24px;max-width:560px}
+.box.err-box{color:var(--red);font-weight:600}
+.summary{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;margin-bottom:8px;max-width:560px}
+.proto{font-size:clamp(36px,7vw,72px);font-weight:800;letter-spacing:-.03em;color:var(--red);word-break:break-all;margin:8px 0 24px}
+.cols{display:grid;grid-template-columns:5fr 7fr;gap:48px}
+.cols>div+div{border-left:1px solid var(--line);padding-left:32px}
+ol{padding-left:20px}
+.spin{width:28px;height:28px;border:3px solid var(--fg);border-top-color:var(--red);animation:r 1s linear infinite;border-radius:50%!important;margin:40px 0}
+@keyframes r{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:4s}}
+.search{display:flex;gap:0;margin-top:48px;max-width:560px}
+.search input{border-right:0}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}
+@media(max-width:760px){.hero,.cols{grid-template-columns:1fr}.hero{padding:48px 0;gap:32px}.hero .side,.cols>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:24px}
+.benefits{grid-template-columns:1fr}.benefits div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+.row{grid-template-columns:1fr auto}.row .time{grid-column:1}.row .act{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#inicio">Busque <b>Saúde</b></a><nav><a href="#hospitais">Hospitais</a></nav></div></header>
+<main><div class="wrap" id="app"></div></main>
+<footer><div class="wrap">Busque Saúde 2026. Projeto integrador, Análise e Desenvolvimento de Sistemas.</div></footer>
+<script>
+// ---------- "Banco de dados" (hospitais fixos + check-ins persistidos no navegador) ----------
+// Endereços e telefones pesquisados na web. Os tempos de espera são SIMULADOS (demonstração).
+const HOSPITAIS=[
+{id:1,name:"Hospital e Pronto-Socorro Municipal de Cuiabá",kind:"Público (SUS)",address:"Rua Orivaldo M. de Souza, Ribeirão do Lipa - Cuiabá, MT",phone:"",waiting:120,active:1},
+{id:2,name:"Hospital Santa Rosa",kind:"Privado",address:"Rua Adel Maluf, 119 - Jardim Mariana, Cuiabá, MT",phone:"(65) 3618-8000",waiting:15,active:1},
+{id:3,name:"Hospital Geral Universitário",kind:"Privado",address:"Rua Treze de Junho, 2101 - Centro, Cuiabá, MT",phone:"",waiting:25,active:1},
+{id:4,name:"Hospital São Mateus",kind:"Privado",address:"Av. Aclimação, 335 - Bosque da Saúde, Cuiabá, MT",phone:"(65) 3051-2222",waiting:40,active:1},
+{id:5,name:"Hospital Unimed Cuiabá",kind:"Privado (Unimed)",address:"Rua Barão de Melgaço, 2057 - Centro Sul, Cuiabá, MT",phone:"(65) 3319-3500",waiting:55,active:1}];
+const KEY="busquesaude-checkins-cuiaba";let mem=[];
+function loadCI(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return mem}}
+function saveCI(l){mem=l;try{localStorage.setItem(KEY,JSON.stringify(l))}catch(e){}}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+// ---------- "API" ----------
+async function listHospitals(){await wait(400);return HOSPITAIS.filter(h=>h.active).sort((a,b)=>a.waiting-b.waiting)}
+async function getHospital(id){await wait(200);return HOSPITAIS.find(h=>h.id===id&&h.active)||null}
+async function createCheckIn(d){
+ await wait(400);
+ const h=HOSPITAIS.find(x=>x.id===d.hospitalId&&x.active);
+ if(!h)throw new Error("Hospital não encontrado.");
+ const list=loadCI();let p;
+ for(let i=0;i<5;i++){p="BS"+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase();if(!list.some(c=>c.protocol===p))break;p=null}
+ if(!p)throw new Error("Não foi possível gerar o protocolo. Tente novamente.");
+ const ci={protocol:p,hospitalId:h.id,userName:d.name.trim(),userEmail:d.email.trim(),userPhone:d.phone.trim(),estimated:h.waiting,status:"checked_in",checkedInAt:new Date().toISOString()};
+ list.push(ci);saveCI(list);return ci}
+async function getCheckIn(p){await wait(200);return loadCI().find(c=>c.protocol===p.toUpperCase())||null}
+// ---------- Utilidades ----------
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const level=m=>m<=30?["verde","Curto"]:m<=60?["amarelo","Moderado"]:["vermelho","Longo"];
+const app=document.getElementById("app");
+const loading=t=>`<div class="page"><div class="spin" role="status" aria-label="${t}"></div><p>${t}</p></div>`;
+const errorBox=m=>`<div class="page"><div class="box err-box" role="alert">${esc(m)}</div><a class="btn alt" href="#hospitais">Voltar para a lista</a></div>`;
+// ---------- Páginas ----------
+function home(){const m=[...HOSPITAIS].sort((a,b)=>a.waiting-b.waiting)[0];app.innerHTML=`
+<section class="hero"><div><h1>Veja onde a fila é menor.</h1><p>Compare o tempo de espera dos hospitais, escolha o mais rápido e faça seu check-in online. Você recebe um protocolo na hora.</p><a class="btn" href="#hospitais">Buscar hospitais</a></div>
+<div class="side"><div class="big">${m.waiting} min</div><p>é a menor espera agora, no ${esc(m.name)}.</p></div></section>
+<section class="benefits"><div><h3>Informação em tempo real</h3><p>O tempo de espera de cada hospital aparece na lista, do menor para o maior.</p></div>
+<div><h3>Check-in rápido</h3><p>Informe só o seu nome. E-mail e telefone são opcionais.</p></div>
+<div><h3>Transparência total</h3><p>Cores indicam se a fila está curta, moderada ou longa.</p></div></section>`;document.title="Busque Saúde"}
+async function hospitals(){
+ app.innerHTML=loading("Carregando hospitais…");
+ try{const list=await listHospitals();
+ app.innerHTML=`<div class="page"><h2>Hospitais</h2><p class="lead">Hospitais de Cuiabá, MT, ordenados do menor para o maior tempo de espera. Os tempos são simulados para demonstração.</p>
+ <div>${list.length?list.map((h,i)=>{const[c,t]=level(h.waiting);return`<div class="row"><div class="time ${c}">${h.waiting}<span> min</span></div>
+ <div><h3>${esc(h.name)}${i===0?'<span class="best">Menor fila</span>':""}</h3><small>${esc(h.kind)}</small><small>${esc(h.address)}</small>${h.phone?`<small>${esc(h.phone)}</small>`:""}<span class="tag ${c}">${t}</span></div>
+ <div class="act"><a class="btn" href="#checkin-${h.id}">Fazer check-in</a></div></div>`}).join(""):"<p>Nenhum hospital cadastrado no momento.</p>"}</div>
+ <form class="search" id="busca" novalidate><input id="pq" aria-label="Número do protocolo" placeholder="Já tem um protocolo? Digite aqui"><button class="btn" type="submit">Consultar</button></form></div>`;
+ document.getElementById("busca").onsubmit=e=>{e.preventDefault();const v=document.getElementById("pq").value.trim().replace(/[^A-Za-z0-9]/g,"");if(v)location.hash="protocolo-"+v.toUpperCase()};
+ }catch(e){app.innerHTML=errorBox("Não foi possível carregar os hospitais. Tente novamente em instantes.")}}
+async function checkin(id){
+ app.innerHTML=loading("Carregando hospital…");
+ const h=await getHospital(id);
+ if(!h){app.innerHTML=errorBox("Hospital não encontrado.");return}
+ const[c,t]=level(h.waiting);
+ app.innerHTML=`<div class="page"><h2>Check-in</h2><p class="lead">Confirme o hospital e preencha seus dados.</p>
+ <div class="summary"><strong>${esc(h.name)}</strong><br>${esc(h.address)}<br>Espera estimada: <strong class="${c}">${h.waiting} min (${t})</strong></div>
+ <form id="f" novalidate><div id="top"></div>
+ <label for="n">Nome completo *</label><input id="n" autocomplete="name"><p class="err" id="en"></p>
+ <label for="e">E-mail (opcional)</label><input id="e" type="email" autocomplete="email"><p class="err" id="ee"></p>
+ <label for="t">Telefone (opcional)</label><input id="t" type="tel" autocomplete="tel" placeholder="(65) 90000-0000"><p class="err" id="et"></p>
+ <div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="go" type="submit">Confirmar check-in</button><a class="btn alt" href="#hospitais">Cancelar</a></div></form></div>`;
+ const f=document.getElementById("f");
+ f.onsubmit=async ev=>{ev.preventDefault();
+  const n=document.getElementById("n"),e=document.getElementById("e"),t=document.getElementById("t");let ok=true;
+  const set=(el,id,msg)=>{document.getElementById(id).textContent=msg;el.setAttribute("aria-invalid",msg?"true":"false");if(msg)ok=false};
+  set(n,"en",n.value.trim().length<3?"Informe seu nome completo, com pelo menos 3 caracteres.":"");
+  set(e,"ee",e.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim())?"Digite um e-mail válido, como nome@exemplo.com.":"");
+  set(t,"et",t.value.trim()&&t.value.replace(/\D/g,"").length<10?"Digite o telefone com DDD.":"");
+  if(!ok)return;
+  const b=document.getElementById("go");b.disabled=true;b.textContent="Gerando protocolo…";
+  try{const ci=await createCheckIn({hospitalId:h.id,name:n.value,email:e.value,phone:t.value});location.hash="protocolo-"+ci.protocol}
+  catch(x){b.disabled=false;b.textContent="Confirmar check-in";document.getElementById("top").innerHTML=`<div class="box err-box" role="alert">${esc(x.message)}</div>`}}}
+async function confirmation(p){
+ app.innerHTML=loading("Buscando protocolo…");
+ const ci=await getCheckIn(p);
+ if(!ci){app.innerHTML=`<div class="page"><h2>Protocolo não encontrado</h2><p class="lead">Não existe check-in com o protocolo ${esc(p)} neste navegador. Confira o código e tente de novo.</p><a class="btn" href="#hospitais">Voltar para a lista</a></div>`;return}
+ const h=await getHospital(ci.hospitalId)||{name:"Hospital",address:"",phone:""};const[c,t]=level(ci.estimated);
+ app.innerHTML=`<div class="page"><h2>Check-in confirmado</h2><p class="lead">${esc(ci.userName)}, apresente este protocolo na recepção.</p>
+ <div class="proto" id="pr">${esc(ci.protocol)}</div>
+ <button class="btn" id="cp">Copiar protocolo</button>
+ <div class="cols" style="margin-top:56px"><div><h3 style="margin:0 0 8px">Hospital</h3><strong>${esc(h.name)}</strong><br>${esc(h.address)}<br>${h.phone?esc(h.phone)+"<br>":""}<br>Espera estimada: <strong class="${c}">${ci.estimated} min (${t})</strong><br><small>Check-in feito em ${new Date(ci.checkedInAt).toLocaleString("pt-BR")}</small></div>
+ <div><h3 style="margin:0 0 8px">Próximos passos</h3><ol><li>Vá até o hospital escolhido.</li><li>Apresente o protocolo na recepção.</li><li>Aguarde ser chamado. O tempo é uma estimativa e pode mudar.</li></ol></div></div>
+ <p style="margin-top:48px"><a class="btn alt" href="#hospitais">Voltar para a lista</a></p></div>`;
+ document.getElementById("cp").onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(ci.protocol);b.textContent="Protocolo copiado"}catch(x){const r=document.createRange();r.selectNodeContents(document.getElementById("pr"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selecionado. Use Ctrl+C para copiar"}}}
+// ---------- Roteador ----------
+function route(){const h=location.hash.slice(1);window.scrollTo(0,0);
+ if(h==="hospitais")return hospitals();
+ let m=h.match(/^checkin-(\d+)$/);if(m)return checkin(+m[1]);
+ m=h.match(/^protocolo-([A-Za-z0-9]+)$/);if(m)return confirmation(m[1]);
+ home()}
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
